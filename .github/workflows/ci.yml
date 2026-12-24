@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  repo-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required hackathon documentation
+        run: |
+          test -f README.md
+          test -f ARCHITECTURE.md
+          test -f ACKNOWLEDGMENTS.md
