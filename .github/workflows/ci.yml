@@ -7,14 +7,32 @@ on:
     branches: [main]
 
 jobs:
-  repo-check:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Verify required hackathon documentation
         run: |
           test -f README.md
           test -f ARCHITECTURE.md
           test -f ACKNOWLEDGMENTS.md
+
+      - name: Build all workspaces
+        run: npm run build
+
+      - name: Typecheck all workspaces
+        run: npm run typecheck
+
+      - name: Run API tests
+        run: npm test

@@ -1,14 +1,20 @@
 # Third-Party Acknowledgments
 
-In accordance with the **Agora Edtech Sprint (HCM)** hackathon rules, all third-party tools, SDKs, libraries, and resources used in this project are acknowledged below.
+In accordance with the **Agora Edtech Sprint (HCM)** hackathon rules, all third-party tools, SDKs, libraries, and services used in **ClassArena** are acknowledged below.
 
-## SDKs & Cloud Services
-- **Agora Web SDK / RTC & RTM** — Real-time audio, video, and messaging infrastructure.
-- **PostgreSQL** — Primary relational database.
-- **Redis** — In-memory store for room state and rate limiting.
+## Real-Time Communication & Cloud SDKs
+- **Agora Web SDK (`agora-rtc-sdk-ng`)** — Real-time WebRTC audio and video classroom streaming.
+- **Agora Token Builder (`agora-token`)** — Server-side RTC token generation (`RtcTokenBuilder`).
 
-## Frameworks & Libraries
-*(Update this list with exact package names and versions as you install dependencies in `apps/web` and `apps/api`.)*
-- **Next.js / React / TypeScript** — Web application framework.
-- **Node.js** — Backend API runtime.
-- **Docker / Docker Compose** — Containerized local infrastructure.
+## Web & Backend Frameworks
+- **Next.js (`next`), React (`react`, `react-dom`)** — Frontend web framework and React runtime.
+- **Express (`express`), CORS (`cors`)** — HTTP API server and CORS middleware.
+- **Socket.io (`socket.io`, `socket.io-client`)** — Bidirectional real-time events for quizzes, XP leaderboards, chat, and reactions.
+- **Zod (`zod`)** — Runtime schema validation for API payloads and environment configuration.
+- **dotenv (`dotenv`)** — Environment variable loading.
+
+## UI, Styling & Tooling
+- **Tailwind CSS (`tailwindcss`, `@tailwindcss/postcss`)** — Utility-first styling.
+- **Lucide React (`lucide-react`)** — Open-source icon set.
+- **TypeScript (`typescript`) & `tsx`** — Static typing and TypeScript execution/test runner.
+- **Docker Compose (`infra/docker-compose.yml`)** — Containerized PostgreSQL and Redis definitions.
