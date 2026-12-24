@@ -26,13 +26,20 @@ export function clearStoredUser(): void {
 }
 
 export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(init?.headers ?? {}),
-    },
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      ...init,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(init?.headers ?? {}),
+      },
+    });
+  } catch {
+    throw new Error(
+      `Cannot connect to ClassArena API (${API_URL}). Start both Web & API from the root folder with "npm run dev" (or start apps/api on port 4000).`
+    );
+  }
   const data = await res.json();
   if (!res.ok) {
     throw new Error((data as { error?: string }).error || 'Request failed');
