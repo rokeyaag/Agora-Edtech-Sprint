@@ -1,5 +1,11 @@
 # ClassArena — Devpost Project Submission
 
+## Live Links
+- **Live App:** https://classarena-mu.vercel.app
+- **Live API Health:** https://classarena-api.onrender.com/health
+- **GitHub Repository:** https://github.com/rokeyaag/Agora-Edtech-Sprint
+- **Pitch Deck PDF:** `submission/pitch-deck/ClassArena-Pitch-Deck.pdf`
+
 ## Tagline
 Turn every live class into an interactive arena with Agora real-time video, live quiz battles, speed-bonus XP leaderboards, and built-in SaaS cohort monetization.
 

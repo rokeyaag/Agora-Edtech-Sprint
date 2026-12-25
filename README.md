@@ -3,13 +3,19 @@
 > Interactive EdTech & real-time engagement platform built for **Agora Edtech Sprint (HCM)**.  
 > Combines Agora live audio/video classrooms, real-time quiz battles with speed-bonus XP leaderboards, and tiered SaaS cohort monetization.
 
+## Live Deployment
+
+- **Web App (Vercel):** https://classarena-mu.vercel.app
+- **API & Socket.io Server (Render):** https://classarena-api.onrender.com (`/health`)
+- **Pitch Deck PDF:** [ClassArena-Pitch-Deck.pdf](./submission/pitch-deck/ClassArena-Pitch-Deck.pdf)
+
 ## Key Features
 
 - **1-Click Demo Access:** Jump in immediately as a **Teacher (Host)** or **Student (Learner)**.
-- **Live Agora Classroom Stage:** Server-side Agora RTC token generation (`agora-token`) with automatic **Studio Demo Mode** fallback when Agora keys are not yet set.
+- **Live Agora Classroom Stage:** Server-side Agora RTC token generation (`agora-token`) with automatic audio-only and Studio Demo Mode fallbacks when camera/mic hardware is absent.
 - **Gamified Quiz & XP Leaderboard:** Teachers launch timed live questions over Socket.io; learners earn base + speed-bonus XP on a live-updating leaderboard.
 - **Live Chat & Emoji Reactions:** Real-time classroom Q&A and animated reaction bursts (`🔥`, `👏`, `💡`, `🎉`).
-- **SaaS Monetization & Plan Limits:** Starter Free (20 seats), Pro Educator (\$19/mo, 100 seats), and Academy (\$99/mo, 500 seats) with instant demo checkout and server-enforced room capacity.
+- **SaaS Monetization & Plan Limits:** Starter Free (\$0, 20 seats), Pro Educator (\$19/mo, 100 seats), and Academy (\$99/mo, 500 seats) with instant demo checkout and server-enforced room capacity.
 
 ## Repository Structure
 
@@ -24,15 +30,17 @@ Agora-Edtech-Sprint/
 ├── infra/
 │   └── docker-compose.yml     # Optional PostgreSQL & Redis local services
 ├── submission/
-│   ├── pitch-deck/            # Pitch deck slides / PDF
-│   ├── demo-script.md         # 2–3 minute demo video script
-│   └── project-description.md # Devpost project description draft
+│   ├── pitch-deck/            # Pitch deck HTML + exported 16:9 PDF
+│   ├── demo-script.md         # 2.5-minute demo video script
+│   └── project-description.md # Devpost project description
 ├── ARCHITECTURE.md            # System architecture & scaling notes
 ├── ACKNOWLEDGMENTS.md         # Third-party tools, SDKs, and libraries
+├── DEPLOYMENT.md              # Render + Vercel deployment guide
+├── render.yaml                # Render Blueprint for classarena-api
 └── README.md
 ```
 
-## Quick Start
+## Quick Start (Local Development)
 
 1. **Install dependencies:**
    ```bash
@@ -52,3 +60,12 @@ Agora-Edtech-Sprint/
    npm run typecheck
    npm test
    ```
+
+## Submission Checklist
+
+- [x] Functional MVP deployed & live (`https://classarena-mu.vercel.app`)
+- [x] Source code pushed to GitHub (`main`)
+- [x] Business model & monetization strategy implemented and documented
+- [x] Pitch deck PDF generated (`submission/pitch-deck/ClassArena-Pitch-Deck.pdf`)
+- [x] All third-party tools & libraries listed in `ACKNOWLEDGMENTS.md`
+- [ ] Record 2.5-minute Demo Video (`submission/demo-script.md`) & submit on Devpost
