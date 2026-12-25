@@ -8,6 +8,7 @@
 - **Web App (Vercel):** https://classarena-mu.vercel.app
 - **API & Socket.io Server (Render):** https://classarena-api.onrender.com (`/health`)
 - **Pitch Deck PDF:** [ClassArena-Pitch-Deck.pdf](./submission/pitch-deck/ClassArena-Pitch-Deck.pdf)
+- **Demo Video (1080p MP4):** [ClassArena-Demo.mp4](./submission/ClassArena-Demo.mp4)
 
 ## Key Features
 
@@ -67,5 +68,6 @@ Agora-Edtech-Sprint/
 - [x] Source code pushed to GitHub (`main`)
 - [x] Business model & monetization strategy implemented and documented
 - [x] Pitch deck PDF generated (`submission/pitch-deck/ClassArena-Pitch-Deck.pdf`)
+- [x] Demo video rendered with voiceover (`submission/ClassArena-Demo.mp4`)
 - [x] All third-party tools & libraries listed in `ACKNOWLEDGMENTS.md`
-- [ ] Record 2.5-minute Demo Video (`submission/demo-script.md`) & submit on Devpost
+- [ ] Submit live links, Pitch Deck PDF, and Demo Video on Devpost
