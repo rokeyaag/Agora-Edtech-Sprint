@@ -29,6 +29,7 @@ export function AgoraStage({ agora, currentUser, participants, reactions }: Agor
   const [micOn, setMicOn] = useState(true);
   const [camOn, setCamOn] = useState(true);
   const [agoraConnected, setAgoraConnected] = useState(false);
+  const [hasLocalVideo, setHasLocalVideo] = useState(false);
   const [mediaNotice, setMediaNotice] = useState<string | null>(null);
 
   const tracksRef = useRef<{
@@ -77,42 +78,51 @@ export function AgoraStage({ agora, currentUser, participants, reactions }: Agor
       setMediaNotice(null);
       setAgoraConnected(true);
 
-      try {
-        const [audioTrack, videoTrack] = await AgoraRTC.createMicrophoneAndCameraTracks();
-        if (cancelled) {
-          audioTrack.close();
-          videoTrack.close();
+      const audioTrack = await AgoraRTC.createMicrophoneAudioTrack().catch(() => null);
+      const videoTrack = await AgoraRTC.createCameraVideoTrack().catch(() => null);
+
+      if (cancelled) {
+        audioTrack?.close();
+        videoTrack?.close();
+        await client.leave();
+        return;
+      }
+
+      tracksRef.current = {
+        audio: audioTrack ?? undefined,
+        video: videoTrack ?? undefined,
+        leave: async () => {
+          audioTrack?.close();
+          videoTrack?.close();
           await client.leave();
-          return;
-        }
+        },
+      };
 
-        tracksRef.current = {
-          audio: audioTrack,
-          video: videoTrack,
-          leave: async () => {
-            audioTrack.close();
-            videoTrack.close();
-            await client.leave();
-          },
-        };
+      const toPublish = [audioTrack, videoTrack].filter(
+        (t): t is NonNullable<typeof t> => t !== null
+      );
 
-        if (localVideoRef.current) {
-          videoTrack.play(localVideoRef.current);
-        }
-        await client.publish([audioTrack, videoTrack]);
-      } catch {
-        // Still stay connected as audience/listener even if camera/mic is unavailable or denied.
-        tracksRef.current = {
-          leave: async () => {
-            await client.leave();
-          },
-        };
-        setMediaNotice('Connected to Agora channel (camera/mic unavailable or permission denied).');
+      if (videoTrack && localVideoRef.current) {
+        videoTrack.play(localVideoRef.current);
+        setHasLocalVideo(true);
+      } else {
+        setHasLocalVideo(false);
+      }
+
+      if (toPublish.length > 0) {
+        await client.publish(toPublish);
+      }
+
+      if (!audioTrack && !videoTrack) {
+        setMediaNotice('Connected to Agora channel (no camera/mic detected or permission blocked).');
+      } else if (!videoTrack) {
+        setMediaNotice('Audio connected (no camera detected).');
       }
     }
 
     void joinAgora().catch((err) => {
       setAgoraConnected(false);
+      setHasLocalVideo(false);
       setMediaNotice(
         err instanceof Error ? `Agora connection fallback: ${err.message}` : 'Agora connection failed.'
       );
@@ -122,6 +132,7 @@ export function AgoraStage({ agora, currentUser, participants, reactions }: Agor
       cancelled = true;
       void tracksRef.current.leave?.();
       setAgoraConnected(false);
+      setHasLocalVideo(false);
     };
   }, [agora]);
 
@@ -160,7 +171,7 @@ export function AgoraStage({ agora, currentUser, participants, reactions }: Agor
         {/* Local tile */}
         <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 to-indigo-950/60">
           <div ref={localVideoRef} className="h-full w-full" />
-          {(!agoraConnected || !camOn) && (
+          {(!agoraConnected || !hasLocalVideo || !camOn) && (
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-indigo-600/30 text-2xl font-bold text-indigo-200 ring-2 ring-indigo-500/40">
                 {currentUser.name.slice(0, 1).toUpperCase()}
