@@ -1,8 +1,34 @@
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import type { AddressInfo } from 'node:net';
 import test from 'node:test';
+import agoraToken from 'agora-token';
 import { buildServer } from '../src/app.js';
 import { classroomStore } from '../src/store/memoryStore.js';
+
+const require = createRequire(import.meta.url);
+const { AccessToken2 } = require('agora-token/src/AccessToken2.js') as {
+  AccessToken2: new () => { from_string(token: string): boolean; expire: number };
+};
+const { RtcTokenBuilder, RtcRole } = agoraToken;
+
+test('Agora AccessToken2 uses relative TTL seconds instead of Unix timestamp', () => {
+  const dummyAppId = '0123456789abcdef0123456789abcdef';
+  const dummyCert = 'fedcba9876543210fedcba9876543210';
+  const token = RtcTokenBuilder.buildTokenWithUid(
+    dummyAppId,
+    dummyCert,
+    'classarena-test',
+    12345,
+    RtcRole.PUBLISHER,
+    3600,
+    3600
+  );
+  assert.ok(token.startsWith('007'));
+  const parsed = new AccessToken2();
+  assert.equal(parsed.from_string(token), true);
+  assert.equal(parsed.expire, 3600);
+});
 
 test('ClassArena API end-to-end flow: health, auth, plan limits, upgrade, token & quiz XP', async (t) => {
   const { httpServer, io } = buildServer();

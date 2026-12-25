@@ -32,8 +32,8 @@ export function generateAgoraRtcToken(channel: string, uid: number): AgoraTokenP
     channel,
     uid,
     RtcRole.PUBLISHER,
-    expiresAt,
-    expiresAt
+    TOKEN_TTL_SECONDS,
+    TOKEN_TTL_SECONDS
   );
 
   return {

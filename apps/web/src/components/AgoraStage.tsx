@@ -29,6 +29,7 @@ export function AgoraStage({ agora, currentUser, participants, reactions }: Agor
   const [micOn, setMicOn] = useState(true);
   const [camOn, setCamOn] = useState(true);
   const [agoraConnected, setAgoraConnected] = useState(false);
+  const [mediaNotice, setMediaNotice] = useState<string | null>(null);
 
   const tracksRef = useRef<{
     audio?: { setEnabled: (v: boolean) => Promise<void>; close: () => void };
@@ -73,33 +74,48 @@ export function AgoraStage({ agora, currentUser, participants, reactions }: Agor
       });
 
       await client.join(agora!.appId!, agora!.channel, agora!.token, agora!.uid);
-      const [audioTrack, videoTrack] = await AgoraRTC.createMicrophoneAndCameraTracks();
-      if (cancelled) {
-        audioTrack.close();
-        videoTrack.close();
-        await client.leave();
-        return;
-      }
+      setMediaNotice(null);
+      setAgoraConnected(true);
 
-      tracksRef.current = {
-        audio: audioTrack,
-        video: videoTrack,
-        leave: async () => {
+      try {
+        const [audioTrack, videoTrack] = await AgoraRTC.createMicrophoneAndCameraTracks();
+        if (cancelled) {
           audioTrack.close();
           videoTrack.close();
           await client.leave();
-        },
-      };
+          return;
+        }
 
-      if (localVideoRef.current) {
-        videoTrack.play(localVideoRef.current);
+        tracksRef.current = {
+          audio: audioTrack,
+          video: videoTrack,
+          leave: async () => {
+            audioTrack.close();
+            videoTrack.close();
+            await client.leave();
+          },
+        };
+
+        if (localVideoRef.current) {
+          videoTrack.play(localVideoRef.current);
+        }
+        await client.publish([audioTrack, videoTrack]);
+      } catch {
+        // Still stay connected as audience/listener even if camera/mic is unavailable or denied.
+        tracksRef.current = {
+          leave: async () => {
+            await client.leave();
+          },
+        };
+        setMediaNotice('Connected to Agora channel (camera/mic unavailable or permission denied).');
       }
-      await client.publish([audioTrack, videoTrack]);
-      setAgoraConnected(true);
     }
 
-    void joinAgora().catch(() => {
+    void joinAgora().catch((err) => {
       setAgoraConnected(false);
+      setMediaNotice(
+        err instanceof Error ? `Agora connection fallback: ${err.message}` : 'Agora connection failed.'
+      );
     });
 
     return () => {
@@ -134,6 +150,7 @@ export function AgoraStage({ agora, currentUser, participants, reactions }: Agor
               Add AGORA_APP_ID &amp; AGORA_APP_CERTIFICATE in apps/api/.env for live WebRTC
             </span>
           )}
+          {mediaNotice && <span className="text-[11px] text-amber-300">{mediaNotice}</span>}
         </div>
         <span className="text-xs text-slate-400">{participants.length} in room</span>
       </div>
