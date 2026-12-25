@@ -1,5 +1,7 @@
 # ClassArena — Gamified Live Classroom
 
+![ClassArena Banner](./submission/thumbnail.png)
+
 > Interactive EdTech & real-time engagement platform built for **Agora Edtech Sprint (HCM)**.  
 > Combines Agora live audio/video classrooms, real-time quiz battles with speed-bonus XP leaderboards, and tiered SaaS cohort monetization.
 
@@ -9,6 +11,16 @@
 - **API & Socket.io Server (Render):** https://classarena-api.onrender.com (`/health`)
 - **Pitch Deck PDF:** [ClassArena-Pitch-Deck.pdf](./submission/pitch-deck/ClassArena-Pitch-Deck.pdf)
 - **Demo Video (1080p MP4):** [ClassArena-Demo.mp4](./submission/ClassArena-Demo.mp4)
+
+## Screenshots
+
+| Teacher Live Classroom & Quiz Launch | Student Speed-Bonus XP & Leaderboard |
+| --- | --- |
+| ![Teacher Live Classroom](./submission/screenshots/01-teacher-live-classroom.png) | ![Student XP Leaderboard](./submission/screenshots/02-student-quiz-xp-leaderboard.png) |
+
+| Dashboard & Plan Seat Guard | SaaS Pricing & Instant Upgrade |
+| --- | --- |
+| ![Dashboard Seat Guard](./submission/screenshots/03-live-dashboard-seat-guard.png) | ![SaaS Pricing Upgrade](./submission/screenshots/04-saas-pricing-pro-upgrade.png) |
 
 ## Key Features
 
@@ -32,6 +44,10 @@ Agora-Edtech-Sprint/
 │   └── docker-compose.yml     # Optional PostgreSQL & Redis local services
 ├── submission/
 │   ├── pitch-deck/            # Pitch deck HTML + exported 16:9 PDF
+│   ├── screenshots/           # 4 live app screenshots (1080p PNG)
+│   ├── thumbnail.html         # Editable Devpost thumbnail source
+│   ├── thumbnail.png          # 1920x1080 Devpost project thumbnail
+│   ├── ClassArena-Demo.mp4    # 1080p demo video with voiceover
 │   ├── demo-script.md         # 2.5-minute demo video script
 │   └── project-description.md # Devpost project description
 ├── ARCHITECTURE.md            # System architecture & scaling notes

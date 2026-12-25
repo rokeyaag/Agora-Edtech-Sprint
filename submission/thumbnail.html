@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassArena — Devpost Thumbnail</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(99, 102, 241, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(16, 185, 129, 0.16), transparent 45%),
+        #020617;
+      color: #f8fafc;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      padding: 72px 84px;
+      gap: 56px;
+    }
+    .left {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      width: fit-content;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #c7d2fe;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #10b981;
+      box-shadow: 0 0 14px #10b981;
+    }
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .logo-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 20px 45px rgba(99, 102, 241, 0.35);
+    }
+    h1 {
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .headline {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #e2e8f0;
+    }
+    .accent {
+      color: #34d399;
+    }
+    .sub {
+      font-size: 26px;
+      line-height: 1.48;
+      color: #94a3b8;
+      max-width: 780px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .tag {
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #334155;
+      font-size: 21px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .tag.green { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    .tag.amber { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
+    .tag.indigo { border-color: rgba(99, 102, 241, 0.5); color: #a5b4fc; }
+
+    .right {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .shot-main {
+      width: 100%;
+      border-radius: 22px;
+      border: 2px solid rgba(99, 102, 241, 0.55);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .shot-main img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .shot-mini-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .shot-mini {
+      border-radius: 16px;
+      border: 1px solid #334155;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .shot-mini img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand-pill">
+      <span class="dot"></span>
+      <span>Agora EdTech Sprint (HCM)</span>
+    </div>
+
+    <div class="logo-row">
+      <div class="logo-icon">✦</div>
+      <h1>ClassArena</h1>
+    </div>
+
+    <div class="headline">
+      Turn Every Live Class into an <span class="accent">Interactive Arena</span>
+    </div>
+
+    <p class="sub">
+      Low-latency Agora RTC video classrooms fused with timed live quiz battles,
+      speed-bonus XP leaderboards, and tiered SaaS cohort monetization.
+    </p>
+
+    <div class="tags">
+      <span class="tag green">Agora Live RTC</span>
+      <span class="tag amber">Live Quiz &amp; XP</span>
+      <span class="tag indigo">B2B SaaS Plans</span>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="shot-main">
+      <img src="./screenshots/02-student-quiz-xp-leaderboard.png" alt="ClassArena Live Quiz and XP Leaderboard" />
+    </div>
+    <div class="shot-mini-row">
+      <div class="shot-mini">
+        <img src="./screenshots/01-teacher-live-classroom.png" alt="Teacher Agora Stage" />
+      </div>
+      <div class="shot-mini">
+        <img src="./screenshots/04-saas-pricing-pro-upgrade.png" alt="SaaS Monetization Plans" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>
