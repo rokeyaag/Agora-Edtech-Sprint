@@ -7,9 +7,13 @@ import { createApiRouter } from './routes/api.js';
 
 export function buildServer() {
   const app = express();
+  const corsOrigin =
+    env.CORS_ORIGIN.trim() === '*'
+      ? true
+      : env.CORS_ORIGIN.split(',').map((s) => s.trim());
   app.use(
     cors({
-      origin: env.CORS_ORIGIN.split(',').map((s) => s.trim()),
+      origin: corsOrigin,
       credentials: true,
     })
   );

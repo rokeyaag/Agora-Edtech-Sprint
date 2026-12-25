@@ -5,9 +5,13 @@ import { env } from '../config/env.js';
 import { classroomStore } from '../store/memoryStore.js';
 
 export function attachSocketServer(httpServer: HttpServer): SocketServer {
+  const corsOrigin =
+    env.CORS_ORIGIN.trim() === '*'
+      ? true
+      : env.CORS_ORIGIN.split(',').map((s) => s.trim());
   const io = new SocketServer(httpServer, {
     cors: {
-      origin: env.CORS_ORIGIN.split(',').map((s) => s.trim()),
+      origin: corsOrigin,
       methods: ['GET', 'POST'],
     },
   });

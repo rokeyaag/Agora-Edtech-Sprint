@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassArena — Pitch Deck (Agora EdTech Sprint)</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --indigo: #6366f1;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #000;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    .toolbar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+    .toolbar button {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toolbar button:hover { background: var(--indigo); border-color: var(--indigo); }
+    .toolbar .counter { font-size: 13px; color: var(--muted); min-width: 56px; text-align: center; }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 16px 90px;
+    }
+    .slide {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.16), transparent 48%),
+                  radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.08), transparent 45%),
+                  var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 56px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+    h1 { font-size: 56px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+    h2 { font-size: 40px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-top: 12px; }
+    .grad {
+      background: linear-gradient(90deg, #818cf8, #c084fc, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { font-size: 20px; color: var(--muted); line-height: 1.5; max-width: 780px; margin-top: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 28px; }
+    .card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card.highlight {
+      border-color: var(--indigo);
+      background: rgba(49, 46, 129, 0.22);
+    }
+    .card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; color: #fff; }
+    .card p, .card li { font-size: 15px; color: #cbd5e1; line-height: 1.55; }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .card li::before { content: "✓ "; color: var(--emerald); font-weight: 700; }
+    .metric { font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .metric.emerald { color: #34d399; }
+    .metric.amber { color: #fbbf24; }
+    .metric.indigo { color: #818cf8; }
+    .arch-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      white-space: pre;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #64748b;
+      border-top: 1px solid rgba(30, 41, 59, 0.8);
+      padding-top: 14px;
+    }
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      body { background: var(--bg); }
+      .toolbar { display: none !important; }
+      .deck { padding: 0; gap: 0; }
+      .slide {
+        width: 1280px;
+        height: 720px;
+        max-width: none;
+        border: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="scrollSlide(-1)">← Prev</button>
+    <span class="counter" id="counter">1 / 9</span>
+    <button onclick="scrollSlide(1)">Next →</button>
+    <button onclick="window.print()" style="background:#4f46e5;border-color:#6366f1;">Save as PDF</button>
+  </div>
+
+  <main class="deck">
+    <!-- Slide 1 -->
+    <section class="slide">
+      <span class="badge">Agora EdTech Sprint (HCM) · Pitch Deck</span>
+      <div>
+        <h1>ClassArena</h1>
+        <h2 style="font-size:38px;margin-top:10px;">
+          Turn Every Live Class into an <span class="grad">Interactive Arena</span>
+        </h2>
+        <p class="subtitle">
+          Low-latency Agora live classrooms fused with real-time quiz battles, speed-bonus XP
+          leaderboards, and built-in B2B SaaS cohort monetization.
+        </p>
+      </div>
+      <div class="footer">
+        <span>Built with Next.js · Node.js · Socket.io · Agora RTC</span>
+        <span>Slide 1 / 9</span>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div>
+        <span class="badge">01 · The Problem</span>
+        <h2>Live Online Classes Are Passive &amp; Hard to Monetize</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="metric amber">Low Focus</div>
+            <h3>Passive Video Fatigue</h3>
+            <p>Standard video calls turn learners into silent spectators with muted cameras and zero immediate engagement loops.</p>
+          </div>
+          <div class="card">
+            <div class="metric indigo">Fragmented</div>
+            <h3>Disconnected Tools</h3>
+            <p>Educators juggle separate video apps, external quiz tabs, and chat spreadsheets—breaking classroom flow.</p>
+          </div>
+          <div class="card">
+            <div class="metric emerald">Revenue Gap</div>
+            <h3>No Cohort Gating</h3>
+            <p>Independent tutors and bootcamps lack simple seat-tiered classroom controls tied directly to SaaS plans.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>ClassArena · Problem Statement</span><span>Slide 2 / 9</span></div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div>
+        <span class="badge">02 · Our Solution</span>
+        <h2>One Unified Real-Time Classroom Arena</h2>
+        <p class="subtitle">ClassArena turns passive video teaching into a fast-paced, interactive game show built for real learning.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Agora Live RTC Stage</h3>
+            <p>Sub-second audio/video rooms powered by server-signed Agora AccessToken2 tokens—App Certificate never leaves the backend.</p>
+          </div>
+          <div class="card highlight">
+            <h3>2. Live Quiz &amp; XP Battles</h3>
+            <p>Hosts push 25-second timed questions mid-lecture. Learners compete for base + speed-bonus XP on a live leaderboard.</p>
+          </div>
+          <div class="card">
+            <h3>3. Built-In SaaS Capacity</h3>
+            <p>Seat limits and cohort tiers are enforced server-side with 1-click plan upgrades directly inside the platform.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>ClassArena · Product Solution</span><span>Slide 3 / 9</span></div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div>
+        <span class="badge">03 · Working MVP Flow</span>
+        <h2>Built &amp; Running End-to-End Today</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Seamless Host &amp; Learner Flow</h3>
+            <ul>
+              <li>1-Click Demo Login as Teacher (Host) or Student (Learner)</li>
+              <li>Live Classroom Dashboard with seat capacity indicators</li>
+              <li>Agora Live RTC stage + automatic graceful fallback if mic/cam is absent</li>
+              <li>Instant Emoji Bursts (🔥 👏 💡 🎉) &amp; Socket.io Live Chat</li>
+            </ul>
+          </div>
+          <div class="card highlight">
+            <h3>Gamified Engagement Loop</h3>
+            <ul>
+              <li>Teacher launches custom or preset questions in 1 click</li>
+              <li>Live countdown timer synced across all connected learners</li>
+              <li>Speed-bonus XP formula rewards both accuracy and response time</li>
+              <li>Real-time Leaderboard ranks top learners instantly</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>ClassArena · Functional Prototype</span><span>Slide 4 / 9</span></div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div>
+        <span class="badge">04 · Technical Architecture</span>
+        <h2>Modular, Stateless-Ready Monorepo</h2>
+        <div class="grid-2">
+          <div class="arch-box">Client (Next.js 15 + Tailwind)
+  ├── Agora Web SDK (RTC Video/Audio)
+  └── Socket.io Client (Quiz / XP / Chat)
+           │
+           ▼ HTTPS + WebSocket
+API Server (Express + TypeScript)
+  ├── Server-Side Agora Token Builder (007)
+  ├── Plan-Enforced Room Manager
+  └── Real-Time Quiz &amp; Billing Engine
+           │
+           ▼ Shared Types (@classarena/shared)
+DevOps: GitHub Actions CI + Docker + Render/Vercel</div>
+          <div class="card">
+            <h3>Engineering Highlights</h3>
+            <ul>
+              <li>Strict TypeScript monorepo (@classarena/shared)</li>
+              <li>Server-side Agora AccessToken2 signing (3600s TTL)</li>
+              <li>Automated API integration tests (node:test) &amp; CI pipeline</li>
+              <li>Containerized Postgres/Redis support via Docker Compose</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>ClassArena · Engineering &amp; Security</span><span>Slide 5 / 9</span></div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div>
+        <span class="badge">05 · Market Potential &amp; Scalability</span>
+        <h2>Built for Creators, Bootcamps &amp; Institutions</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="metric indigo">B2C Creators</div>
+            <h3>Independent Tutors</h3>
+            <p>Language coaches, coding mentors, and test-prep instructors running high-retention paid cohorts.</p>
+          </div>
+          <div class="card">
+            <div class="metric emerald">B2B SMB</div>
+            <h3>Coaching &amp; Bootcamps</h3>
+            <p>Regional academies and upskilling programs needing live engagement metrics and multi-seat rooms.</p>
+          </div>
+          <div class="card">
+            <div class="metric amber">Scale Ready</div>
+            <h3>Global Edge Media</h3>
+            <p>Agora SD-RTN scales audio/video globally while stateless API instances scale horizontally behind Redis.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>ClassArena · Market Opportunity</span><span>Slide 6 / 9</span></div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div>
+        <span class="badge">06 · Business Model &amp; Monetization</span>
+        <h2>Product-Led SaaS Pricing Enforced in Code</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="metric">$0<span style="font-size:15px;color:#94a3b8;">/mo</span></div>
+            <h3>Starter Free</h3>
+            <ul>
+              <li>Up to 20 seats per live room</li>
+              <li>Agora HD audio &amp; video</li>
+              <li>Live quizzes &amp; XP leaderboard</li>
+              <li>Drives organic teacher adoption</li>
+            </ul>
+          </div>
+          <div class="card highlight">
+            <div class="metric indigo">$19<span style="font-size:15px;color:#94a3b8;">/mo</span></div>
+            <h3>Pro Educator</h3>
+            <ul>
+              <li>Up to 100 seats per live room</li>
+              <li>Unlimited quizzes &amp; polls</li>
+              <li>Engagement &amp; XP analytics</li>
+              <li>Priority low-latency routing</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="metric emerald">$99<span style="font-size:15px;color:#94a3b8;">/mo</span></div>
+            <h3>Academy / Cohort</h3>
+            <ul>
+              <li>Up to 500 seats per live room</li>
+              <li>Multi-instructor classrooms</li>
+              <li>Custom cohort branding</li>
+              <li>Dedicated SLA &amp; support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>ClassArena · Revenue Engine</span><span>Slide 7 / 9</span></div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div>
+        <span class="badge">07 · Post-Hackathon Roadmap</span>
+        <h2>From Sprint MVP to Scalable EdTech Startup</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="metric indigo">Month 1</div>
+            <h3>Persistence &amp; Stripe</h3>
+            <p>Connect PostgreSQL + Redis for persistent XP histories, recordings, and live Stripe webhook billing.</p>
+          </div>
+          <div class="card">
+            <div class="metric emerald">Month 2</div>
+            <h3>AI Quiz Copilot</h3>
+            <p>Auto-generate real-time comprehension quizzes directly from live lecture audio transcripts.</p>
+          </div>
+          <div class="card">
+            <div class="metric amber">Month 3</div>
+            <h3>Academy Pilots</h3>
+            <p>Onboard initial coding bootcamps and test-prep cohorts with white-label domains and analytics.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>ClassArena · Growth Roadmap</span><span>Slide 8 / 9</span></div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <span class="badge">08 · Thank You</span>
+      <div>
+        <h2>Ready to Make Every Live Class Unforgettable</h2>
+        <p class="subtitle">
+          Explore the live codebase, run the automated test suite, and test Teacher vs. Student
+          real-time classrooms today.
+        </p>
+        <div class="grid-2" style="margin-top:32px;">
+          <div class="card">
+            <h3>Repository &amp; Docs</h3>
+            <p>github.com/rokeyaag/Agora-Edtech-Sprint</p>
+            <p style="margin-top:8px;">Includes ARCHITECTURE.md, DEPLOYMENT.md, and automated CI checks.</p>
+          </div>
+          <div class="card">
+            <h3>Third-Party Acknowledgments</h3>
+            <p>Powered by Agora Web SDK (agora-rtc-sdk-ng), agora-token, Next.js, Express, Socket.io, Zod, and Tailwind CSS.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>ClassArena · Agora EdTech Sprint (HCM)</span><span>Slide 9 / 9</span></div>
+    </section>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    let current = 0;
+
+    function scrollSlide(delta) {
+      current = Math.max(0, Math.min(slides.length - 1, current + delta));
+      slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      counter.textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') scrollSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') scrollSlide(-1);
+    });
+  </script>
+</body>
+</html>

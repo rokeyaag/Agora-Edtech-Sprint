@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: classarena-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --workspace=@classarena/shared && npm run build --workspace=@classarena/api
+    startCommand: node apps/api/dist/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: AGORA_APP_ID
+        sync: false
+      - key: AGORA_APP_CERTIFICATE
+        sync: false
